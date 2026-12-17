@@ -9,6 +9,7 @@ import HeroVideoCarousel from "./components/HeroVideoCarousel";
 import VariableVillage from "./games/VariableVillage";
 import Suggestions from "./components/Suggestions";
 import GitGalaxy from "./games/GitGalaxy";
+import CodeRush from "./games/CodeRush";
 import FullStackLearning from "./components/FullStackLearning";
 const heroVideo = `${import.meta.env.BASE_URL}codeverse-hero.mp4`;
 import { useState } from "react";
