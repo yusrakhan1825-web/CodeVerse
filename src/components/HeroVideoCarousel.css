@@ -1,0 +1,125 @@
+
+.hero-carousel {
+  width: 100%;
+  max-width: 540px;
+  height: 390px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+  overflow: hidden;
+}
+
+.carousel-orbit {
+  position: absolute;
+  width: 310px;
+  height: 310px;
+  border: 1px solid rgba(174, 105, 255, 0.25);
+  border-radius: 50%;
+  box-shadow:
+    0 0 40px rgba(160, 80, 255, 0.12),
+    inset 0 0 40px rgba(160, 80, 255, 0.08);
+}
+
+.carousel-card {
+  position: absolute;
+  width: 235px;
+  height: 300px;
+  border: 1px solid rgba(190, 130, 255, 0.55);
+  border-radius: 20px;
+  overflow: hidden;
+  background: #130d22;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+  transition:
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 1s ease,
+    filter 1s ease;
+  transform-style: preserve-3d;
+}
+
+.carousel-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-center {
+  transform: translateX(0) translateZ(70px) scale(1);
+  opacity: 1;
+  z-index: 3;
+  filter: brightness(1);
+}
+
+.card-left {
+  transform: translateX(-145px) translateZ(-100px) rotateY(22deg) scale(0.78);
+  opacity: 0.55;
+  z-index: 2;
+  filter: brightness(0.55);
+}
+
+.card-right {
+  transform: translateX(145px) translateZ(-100px) rotateY(-22deg) scale(0.78);
+  opacity: 0.55;
+  z-index: 2;
+  filter: brightness(0.55);
+}
+
+.video-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 25px rgba(178, 106, 255, 0.18);
+}
+
+.carousel-indicators {
+  position: absolute;
+  bottom: 8px;
+  display: flex;
+  gap: 9px;
+  z-index: 5;
+}
+
+.carousel-indicators span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #514263;
+  transition: all 0.4s ease;
+}
+
+.carousel-indicators .active-dot {
+  width: 24px;
+  border-radius: 10px;
+  background: #bd80ff;
+  box-shadow: 0 0 12px #bd80ff;
+}
+
+@media (max-width: 600px) {
+  .hero-carousel {
+    height: 320px;
+    max-width: 100%;
+  }
+
+  .carousel-card {
+    width: 175px;
+    height: 235px;
+  }
+
+  .carousel-orbit {
+    width: 240px;
+    height: 240px;
+  }
+
+  .card-left {
+    transform: translateX(-105px) translateZ(-80px)
+      rotateY(22deg) scale(0.72);
+  }
+
+  .card-right {
+    transform: translateX(105px) translateZ(-80px)
+      rotateY(-22deg) scale(0.72);
+  }
+}
