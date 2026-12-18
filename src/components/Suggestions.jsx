@@ -86,7 +86,7 @@ export default function Suggestions({ onClose }) {
             <input
               id="suggestion-email"
               type="email"
-              placeholder="you@example.com"
+              placeholder="yusikhan2525@gmail.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required

@@ -2,9 +2,11 @@ import BugHunter from "./games/BugHunter";
 import MapExplorer from "./games/MapExplorer";
 import CSSArena from "./games/CSSArena";
 import JSDungeon from "./games/JSDungeon";
-import CodePuzzles from "./games/CodePuzzle";
+import CodePuzzle from "./games/CodePuzzle";
+import Footer from "./components/Footer";
 import BrainLab from "./games/BrainLab";
-import DeveloperKnowledgeHub from "./components/DeveloperKnoledgeHub";
+import HouseBuilder from "./games/HouseBuilder";
+import DeveloperKnowledgeHub from "./components/DeveloperKnowledgeHub";
 import HeroVideoCarousel from "./components/HeroVideoCarousel";
 import VariableVillage from "./games/VariableVillage";
 import Suggestions from "./components/Suggestions";
@@ -33,11 +35,40 @@ import {
   Brain,
   Puzzle,
   BookOpen,
-  Lightbulb
+  Lightbulb, Home
 } from "lucide-react";
 import "./App.css";
 
 const games = [
+  {
+    title: "Code Rush",
+    category: "Arcade",
+    level: "All Levels",
+    description: "How fast can you solve the coding challenge?",
+    icon: Zap,
+    color: "cyan",
+    players: "3.1k playing"
+  },
+  {
+    title: "House Builder",
+    category: "JavaScript",
+    level: "Beginner",
+    description: "Build beautiful houses by solving JavaScript challenges.",
+    icon: Home,
+    color: "orange",
+    players: "New adventure"
+  },
+
+  {
+    title: "JS Dungeon",
+    category: "JavaScript",
+    level: "Intermediate",
+    description: "Solve logic puzzles and escape the dungeon.",
+    icon: Braces,
+    color: "orange",
+    players: "2.4k playing"
+  },
+
   {
     title: "Variable Village",
     category: "CSS Variables",
@@ -65,15 +96,7 @@ const games = [
     color: "blue",
     players: "856 playing"
   },
-  {
-    title: "JS Dungeon",
-    category: "JavaScript",
-    level: "Intermediate",
-    description: "Solve logic puzzles and escape the dungeon.",
-    icon: Braces,
-    color: "orange",
-    players: "2.4k playing"
-  },
+
   {
     title: "Database Wars",
     category: "Database",
@@ -91,15 +114,6 @@ const games = [
     icon: GitBranch,
     color: "pink",
     players: "920 playing"
-  },
-  {
-    title: "Code Rush",
-    category: "Arcade",
-    level: "All Levels",
-    description: "How fast can you solve the coding challenge?",
-    icon: Zap,
-    color: "cyan",
-    players: "3.1k playing"
   },
   {
     title: "Map Explorer",
@@ -137,7 +151,7 @@ function App() {
         "Bug Hunter",
         "Map Explorer",
         "CSS Arena",
-        "JS Dungeon", "Git Galaxy"
+        "JS Dungeon", "Git Galaxy", "Code Rush", "House Builder"
       ].includes(gameName)
     ) {
       setActiveGame(gameName);
@@ -349,7 +363,7 @@ function App() {
 
 
 
-          <DeveloperKnowledgeHub />
+
 
           <section className="games-section" id="games-section">
             <div className="section-heading">
@@ -401,10 +415,22 @@ function App() {
           </section>
 
 
+          <DeveloperKnowledgeHub />
+
+
           <section className="bottom-grid">
 
             {/* CODE PUZZLES */}
-            <div className="daily-card">
+            <div
+              className="progress-card code-puzzles-card"
+              onClick={() => {
+                setActiveNav("Code Puzzles");
+                setActiveTool("Code Puzzles");
+                setActiveGame("");
+                setNotice("");
+              }}
+              style={{ cursor: "pointer" }}
+            >
               <div className="daily-icon">
                 <Puzzle size={23} />
               </div>
@@ -417,11 +443,13 @@ function App() {
                   sharpen your coding logic.
                 </p>
 
-                <button onClick={() => {
-                  setActiveNav("Code Puzzles");
-                  setActiveTool("Code Puzzles");
-                  setNotice("");
-                }}>
+                <button onClick={(e) => {
+  e.stopPropagation();
+  setActiveNav("Code Puzzles");
+  setActiveTool("Code Puzzles");
+  setActiveGame("");
+  setNotice("");
+}}>
                   Enter Puzzles <ChevronRight size={16} />
                 </button>
               </div>
@@ -432,7 +460,16 @@ function App() {
             </div>
 
             {/* BRAIN LAB */}
-            <div className="progress-card brain-lab-card">
+            <div
+              className="progress-card brain-lab-card"
+              onClick={() => {
+                setActiveNav("Brain Lab");
+                setActiveTool("Brain Lab");
+                setActiveGame("");
+                setNotice("");
+              }}
+              style={{ cursor: "pointer" }}
+            >
               <div className="progress-title">
                 <div>
                   <div className="eyebrow">THINK. SOLVE. DISCOVER.</div>
@@ -445,13 +482,14 @@ function App() {
                 Challenge your mind with logic, patterns,
                 memory and problem-solving activities.
               </p>
-
               <button
                 className="brain-lab-button"
                 onClick={() => {
                   setActiveNav("Brain Lab");
                   setActiveTool("Brain Lab");
+                  setActiveGame("");
                   setNotice("");
+                  window.scrollTo({ top: 0, behavior: "smooth" });
                 }}
               >
                 Enter Brain Lab <ArrowUpRight size={17} />
@@ -473,10 +511,7 @@ function App() {
             </div>
           )}
 
-          <footer className="footer">
-            <span>© 2026 CODEVERSE</span>
-            <span>WHERE CODING MEETS PLAY <span className="footer-star">✦</span></span>
-          </footer>
+          <Footer />
         </div>
       </main>
       {
@@ -508,7 +543,7 @@ function App() {
       }
       {
         activeTool === "Code Puzzles" && (
-          <CodePuzzles
+          <CodePuzzle
             onClose={() => {
               setActiveTool("");
               setActiveNav("Dashboard");
@@ -539,8 +574,15 @@ function App() {
         )
       }
       {activeGame === "Git Galaxy" && (
-  <GitGalaxy onClose={() => setActiveGame("")} />
-)}
+        <GitGalaxy onClose={() => setActiveGame("")} />
+      )}
+
+      {activeGame === "Code Rush" && (
+        <CodeRush onClose={() => setActiveGame("")} />
+      )}
+      {activeGame === "House Builder" && (
+        <HouseBuilder onClose={() => setActiveGame("")} />
+      )}
     </div >
   );
 }
