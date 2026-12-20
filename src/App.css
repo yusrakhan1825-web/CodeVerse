@@ -1611,3 +1611,126 @@ button {
     height: 19px;
   }
 }
+
+/* =========================================
+   CODEVERSE SIDEBAR SCROLL FIX
+========================================= */
+
+.sidebar {
+  height: 100vh;
+  max-height: 100vh;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(167, 139, 250, 0.55) transparent;
+}
+
+/* Chrome / Edge scrollbar */
+.sidebar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: rgba(167, 139, 250, 0.55);
+  border-radius: 10px;
+}
+
+/* Navigation should not shrink */
+.sidebar .nav-list {
+  flex-shrink: 0;
+}
+
+/* Music player should remain visible in scroll area */
+.cv-sidebar-music {
+  width: 100%;
+  flex-shrink: 0;
+  margin-top: 22px;
+  margin-bottom: 18px;
+}
+
+/* Bottom section should not overlap music */
+.sidebar-bottom {
+  flex-shrink: 0;
+}
+
+/* ===== CODEVERSE COMPACT TOP MUSIC BAR ===== */
+
+.music-topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  min-width: 220px;
+  border: 1px solid rgba(174, 128, 255, 0.3);
+  border-radius: 11px;
+  background: linear-gradient(120deg, #211431, #120e20);
+}
+
+.music-topbar-icon {
+  color: #c58aff;
+  display: grid;
+  place-items: center;
+}
+
+.music-topbar-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 75px;
+  gap: 2px;
+}
+
+.music-topbar-info strong {
+  color: #f2eaff;
+  font-size: 10px;
+}
+
+.music-topbar-info span {
+  color: #a99bbd;
+  font-size: 9px;
+}
+
+.music-topbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+}
+
+.music-topbar-controls button {
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(174,128,255,.2);
+  border-radius: 7px;
+  color: #d8bdff;
+  background: rgba(255,255,255,.05);
+}
+
+.music-topbar-controls button:hover {
+  background: rgba(167,139,250,.2);
+  border-color: #a879ff;
+}
+
+@media (max-width: 900px) {
+  .music-topbar {
+    min-width: 0;
+    padding: 7px;
+  }
+
+  .music-topbar-info {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .music-topbar {
+    gap: 5px;
+  }
+}

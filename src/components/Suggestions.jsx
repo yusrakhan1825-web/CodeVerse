@@ -30,7 +30,6 @@ export default function Suggestions({ onClose }) {
     };
 
     try {
-      // Send suggestion to CODEVERSE inbox
       await emailjs.send(
         serviceID,
         "template_3as0v1v",
@@ -38,7 +37,6 @@ export default function Suggestions({ onClose }) {
         publicKey
       );
 
-      // Send confirmation email to the user
       await emailjs.send(
         serviceID,
         "template_3w03q56",
@@ -86,7 +84,7 @@ export default function Suggestions({ onClose }) {
             <input
               id="suggestion-email"
               type="email"
-              placeholder="yusikhan2525@gmail.com"
+              placeholder="Enter your email address"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required

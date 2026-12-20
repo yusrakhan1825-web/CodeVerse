@@ -2,6 +2,7 @@ import BugHunter from "./games/BugHunter";
 import MapExplorer from "./games/MapExplorer";
 import CSSArena from "./games/CSSArena";
 import JSDungeon from "./games/JSDungeon";
+import GameMusicPlayer from "./components/GameMusicPlayer";
 import CodePuzzle from "./games/CodePuzzle";
 import Footer from "./components/Footer";
 import BrainLab from "./games/BrainLab";
@@ -15,6 +16,7 @@ import CodeRush from "./games/CodeRush";
 import FullStackLearning from "./components/FullStackLearning";
 const heroVideo = `${import.meta.env.BASE_URL}codeverse-hero.mp4`;
 import { useState } from "react";
+import MusicTopBar from "./components/MusicTopBar";
 import {
   LayoutDashboard,
   Gamepad2,
@@ -141,6 +143,7 @@ function App() {
   const [activeGame, setActiveGame] = useState("");
   const [activeTool, setActiveTool] = useState("");
   const [activePanel, setActivePanel] = useState("");
+  const [selectedSong, setSelectedSong] = useState(0);
 
 
 
@@ -241,6 +244,10 @@ function App() {
         </nav>
 
 
+      <GameMusicPlayer
+  selectedSong={selectedSong}
+  setSelectedSong={setSelectedSong}
+/>
 
         <div className="sidebar-bottom">
           <div className="upgrade-card">
@@ -270,6 +277,13 @@ function App() {
               <h2>{activeNav === "Dashboard" ? "Dashboard" : activeNav}</h2>
             </div>
           </div>
+
+<MusicTopBar
+  selectedSong={selectedSong}
+  setSelectedSong={setSelectedSong}
+/>
+
+
           <div className="topbar-actions">
             <button
               className="topbar-option suggestions-option"
@@ -583,6 +597,7 @@ function App() {
       {activeGame === "House Builder" && (
         <HouseBuilder onClose={() => setActiveGame("")} />
       )}
+     
     </div >
   );
 }

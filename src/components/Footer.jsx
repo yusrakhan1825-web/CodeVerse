@@ -38,7 +38,7 @@ export default function Footer() {
               Learn, play, experiment, and level up
               your development skills.
             </p>
-
+{/* 
             <a
               href="https://github.com/yusrakhan1825-web"
               target="_blank"
@@ -46,7 +46,7 @@ export default function Footer() {
               className="cv-footer-github"
             >
               GitHub ↗
-            </a>
+            </a> */}
           </div>
 
           <div className="cv-footer-links">

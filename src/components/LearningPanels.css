@@ -1,355 +1,722 @@
 
-.learning-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: rgba(5, 5, 13, 0.82);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
+/* =====================================================
+   CODEVERSE — FULL STACK LEARNING HUB
+   Isolated styling: Suggestions panel se no conflict
+===================================================== */
+
+.functional-fullstack {
+  width: min(900px, 100%);
+  max-width: 900px;
+  max-height: 88vh;
   overflow-y: auto;
+  overflow-x: hidden;
+  padding: 30px;
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: #8754c9 #100b1b;
 }
 
-.learning-panel {
-  position: relative;
-  width: min(680px, 100%);
-  max-height: 90vh;
-  overflow-y: auto;
-  padding: 34px;
-  border: 1px solid rgba(177, 117, 255, 0.25);
-  border-radius: 22px;
-  background: linear-gradient(145deg, #171326, #0e0c19);
-  color: #f6f2ff;
-  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.5);
+.functional-fullstack * {
+  box-sizing: border-box;
 }
 
-.panel-close {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(255,255,255,.12);
-  border-radius: 10px;
-  background: rgba(255,255,255,.06);
-  color: #fff;
-  cursor: pointer;
+.functional-fullstack::-webkit-scrollbar {
+  width: 6px;
 }
 
-.panel-close:hover {
-  background: rgba(255,255,255,.13);
+.functional-fullstack::-webkit-scrollbar-track {
+  background: #100b1b;
 }
 
-.panel-icon {
-  width: 54px;
-  height: 54px;
-  display: grid;
-  place-items: center;
-  border-radius: 16px;
-  margin-bottom: 20px;
+.functional-fullstack::-webkit-scrollbar-thumb {
+  background: #8754c9;
+  border-radius: 20px;
 }
 
-.suggestion-icon {
-  color: #ffbd60;
-  background: rgba(255, 174, 72, .13);
-  border: 1px solid rgba(255, 174, 72, .25);
+/* HERO */
+
+.functional-fullstack .fullstack-hero {
+  padding: 10px 0 22px;
 }
 
-.panel-eyebrow {
-  color: #b98aff;
+.functional-fullstack .panel-eyebrow {
+  display: inline-block;
+  color: #bd91ff;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 2px;
 }
 
-.learning-panel h2 {
-  margin: 10px 0;
-  font-size: clamp(25px, 4vw, 34px);
+.functional-fullstack .fullstack-hero h2 {
+  margin: 13px 0;
+  color: #fff;
+  font-size: clamp(25px, 4vw, 37px);
   line-height: 1.2;
 }
 
-.learning-panel h2 span {
-  color: #c18aff;
+.functional-fullstack .fullstack-hero h2 span {
+  background: linear-gradient(90deg, #c084fc, #818cf8, #22d3ee);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
 }
 
-.panel-intro,
-.fullstack-hero > p {
+.functional-fullstack .fullstack-hero > p {
+  max-width: 650px;
+  color: #aaa0bd;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.functional-fullstack .fullstack-tagline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: #c7a5ff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* PROGRESS */
+
+.functional-fullstack .fs-progress-card {
+  padding: 17px;
+  margin: 5px 0 25px;
+  border: 1px solid rgba(177, 117, 255, .2);
+  border-radius: 14px;
+  background: rgba(255,255,255,.035);
+}
+
+.functional-fullstack .fs-progress-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: #dfd0ff;
+  font-size: 13px;
+}
+
+.functional-fullstack .fs-progress-heading span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.functional-fullstack .fs-progress-heading strong {
+  color: #c18aff;
+  font-size: 19px;
+}
+
+.functional-fullstack .fs-progress-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(255,255,255,.09);
+}
+
+.functional-fullstack .fs-progress-track > div {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #8b5cf6, #c084fc, #22d3ee);
+  transition: width .4s ease;
+}
+
+.functional-fullstack .fs-progress-card small {
+  display: block;
+  margin-top: 9px;
   color: #aaa3bd;
+  font-size: 11px;
+}
+
+/* LEARNING PATHS */
+
+.functional-fullstack .learning-section-title {
+  margin: 22px 0 16px;
+  color: #eee4ff;
+  font-size: 17px;
+}
+
+.functional-fullstack .learning-path-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.functional-fullstack .learning-path-card {
+  min-width: 0;
+  padding: 19px;
+  border: 1px solid rgba(177,117,255,.2);
+  border-radius: 15px;
+  background: rgba(255,255,255,.035);
+  color: white;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform .2s ease, border-color .2s ease,
+    background .2s ease;
+}
+
+.functional-fullstack .learning-path-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--path-color, #a66aff);
+  background: rgba(150,100,255,.08);
+}
+
+.functional-fullstack .learning-path-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 14px;
+  border: 1px solid rgba(192,132,252,.25);
+  border-radius: 12px;
+  background: rgba(168,85,247,.12);
+  color: #d4adff;
+}
+
+.functional-fullstack .learning-path-card h3 {
+  margin: 0 0 8px;
+  color: #f2eaff;
+  font-size: 15px;
+}
+
+.functional-fullstack .learning-path-card p {
+  margin: 0;
+  color: #aaa3bd;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.functional-fullstack .learning-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.functional-fullstack .learning-tags span {
+  padding: 5px 8px;
+  border: 1px solid rgba(177,117,255,.15);
+  border-radius: 6px;
+  background: rgba(150,100,255,.08);
+  color: #cbb4ed;
+  font-size: 9px;
+}
+
+.functional-fullstack .fs-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 17px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,.09);
+  color: #aaa3bd;
+  font-size: 10px;
+}
+
+.functional-fullstack .fs-start-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #c18aff;
+  font-weight: 800;
+}
+
+/* LESSON NAVIGATION */
+
+.functional-fullstack .fs-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 5px 0 24px;
+  padding: 9px 13px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 9px;
+  background: rgba(255,255,255,.05);
+  color: #d9c4ff;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.functional-fullstack .fs-back-button:hover {
+  background: rgba(166,106,255,.15);
+}
+
+.functional-fullstack .fs-lesson-header {
+  margin-bottom: 22px;
+}
+
+.functional-fullstack .fs-lesson-header h2 {
+  margin: 9px 0 12px;
+  color: #f5edff;
+  font-size: 25px;
+}
+
+.functional-fullstack .fs-lesson-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.functional-fullstack .fs-lesson-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 8px;
+  background: rgba(255,255,255,.04);
+  color: #b9accd;
+  font-size: 10px;
+}
+
+.functional-fullstack .fs-lesson-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.functional-fullstack .fs-lesson-tab {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 11px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 9px;
+  background: rgba(255,255,255,.035);
+  color: #aaa3bd;
+  cursor: pointer;
+  font-size: 11px;
+  text-align: left;
+}
+
+.functional-fullstack .fs-lesson-tab.active {
+  border-color: #a66aff;
+  background: rgba(166,106,255,.14);
+  color: #e1caff;
+}
+
+/* LESSON CONTENT */
+
+.functional-fullstack .fs-lesson-content {
+  padding: 21px;
+  border: 1px solid rgba(177,117,255,.18);
+  border-radius: 15px;
+  background: rgba(255,255,255,.025);
+}
+
+.functional-fullstack .fs-lesson-content h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 12px;
+  color: #d8bdff;
+  font-size: 15px;
+}
+
+.functional-fullstack .fs-lesson-content h3:not(:first-child) {
+  margin-top: 24px;
+}
+
+.functional-fullstack .fs-lesson-content p,
+.functional-fullstack .fs-lesson-content li {
+  color: #b7afc5;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.functional-fullstack .fs-lesson-content ul {
+  padding-left: 19px;
+}
+
+.functional-fullstack .fs-lesson-content li {
+  margin: 5px 0;
+}
+
+.functional-fullstack .fs-code-block {
+  overflow-x: auto;
+  padding: 17px;
+  border: 1px solid rgba(167,139,250,.18);
+  border-radius: 11px;
+  background: #090812;
+  color: #bca3ff;
+  font-size: 12px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* QUIZ */
+
+.functional-fullstack .fs-quiz {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid rgba(177,117,255,.2);
+  border-radius: 15px;
+  background: linear-gradient(
+    145deg,
+    rgba(145,80,255,.08),
+    rgba(255,255,255,.02)
+  );
+}
+
+.functional-fullstack .fs-quiz h3 {
+  margin: 10px 0 16px;
+  color: #f2eaff;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.functional-fullstack .fs-quiz-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 9px;
+}
+
+.functional-fullstack .fs-quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 10px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 9px;
+  background: rgba(255,255,255,.035);
+  color: #c9bed9;
+  cursor: pointer;
+  font-size: 11px;
+  text-align: left;
+  font-family: inherit;
+  transition: border-color .2s, background .2s;
+}
+
+.functional-fullstack .fs-quiz-option:hover {
+  border-color: #ae80ff;
+}
+
+.functional-fullstack .fs-quiz-option > span {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 23px;
+  height: 23px;
+  border-radius: 6px;
+  background: rgba(255,255,255,.08);
+  font-weight: 800;
+}
+
+.functional-fullstack .fs-quiz-option.selected {
+  border-color: #ae80ff;
+  background: rgba(174,128,255,.12);
+}
+
+.functional-fullstack .fs-quiz-option.correct {
+  border-color: #42d9a0;
+  background: rgba(66,217,160,.1);
+}
+
+.functional-fullstack .fs-quiz-option.wrong {
+  border-color: #ff7777;
+  background: rgba(255,100,100,.1);
+}
+
+.functional-fullstack .fs-check-button,
+.functional-fullstack .fs-complete-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 16px;
+  margin-top: 16px;
+  border: 0;
+  border-radius: 9px;
+  background: linear-gradient(100deg, #a65cff, #7445db);
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.functional-fullstack .fs-check-button:disabled,
+.functional-fullstack .fs-complete-button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.functional-fullstack .fs-quiz-feedback {
+  margin: 12px 0 0;
+  font-size: 12px;
+}
+
+.functional-fullstack .fs-quiz-feedback.success {
+  color: #55e3ad;
+}
+
+.functional-fullstack .fs-quiz-feedback.error {
+  color: #ff8989;
+}
+
+/* LESSON ACTIONS */
+
+.functional-fullstack .fs-lesson-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.functional-fullstack .fs-complete-button:disabled {
+  background: rgba(49,190,135,.18);
+  color: #64e6b2;
+}
+
+.functional-fullstack .fs-next-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.functional-fullstack .fs-next-buttons button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 9px;
+  background: rgba(255,255,255,.05);
+  color: #e5d6ff;
+  cursor: pointer;
+  font-size: 11px;
+  font-family: inherit;
+}
+
+.functional-fullstack .fs-next-buttons button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+  .functional-fullstack {
+    padding: 20px 15px;
+    max-height: 92vh;
+  }
+
+  .functional-fullstack .learning-path-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .functional-fullstack .fs-quiz-options {
+    grid-template-columns: 1fr;
+  }
+
+  .functional-fullstack .fs-lesson-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .functional-fullstack .fs-next-buttons {
+    justify-content: space-between;
+  }
+
+  .functional-fullstack .fs-next-buttons button {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .functional-fullstack .fs-lesson-tab {
+    flex: 1 1 100%;
+  }
+
+  .functional-fullstack .fs-card-bottom {
+    flex-wrap: wrap;
+  }
+}
+
+/* =========================================
+   RESTORE COMMON MODAL STYLING
+   Suggestions + Full Stack Learning
+========================================= */
+
+.learning-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99999 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 20px !important;
+  background: rgba(4, 3, 12, 0.82) !important;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  overflow-y: auto;
+}
+
+.learning-panel {
+  position: relative !important;
+  width: min(900px, 100%) !important;
+  max-height: 90vh !important;
+  overflow-y: auto !important;
+  padding: 30px !important;
+  border: 1px solid rgba(177, 117, 255, 0.3) !important;
+  border-radius: 20px !important;
+  background: linear-gradient(145deg, #171027, #0b0915) !important;
+  color: #f5edff !important;
+  box-shadow: 0 25px 90px rgba(0, 0, 0, 0.65) !important;
+}
+
+.learning-panel .panel-close {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 10px;
+  background: rgba(255,255,255,.06);
+  color: white;
+  cursor: pointer;
+}
+
+.learning-panel .panel-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(177,117,255,.3);
+  border-radius: 14px;
+  background: rgba(155,92,255,.13);
+  color: #c69aff;
+}
+
+.learning-panel .panel-eyebrow {
+  display: block;
+  color: #bd91ff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.learning-panel .panel-intro {
+  color: #aaa0bd;
   font-size: 13px;
   line-height: 1.7;
-  max-width: 520px;
+}
+
+/* SUGGESTIONS ONLY */
+
+.learning-panel.suggestion-panel {
+  width: min(540px, 100%) !important;
+}
+
+.suggestion-panel h2 {
+  margin: 12px 0;
+  color: #fff;
+  font-size: 27px;
+}
+
+.suggestion-panel h2 span {
+  color: #bd91ff;
 }
 
 .suggestion-form {
   display: flex;
   flex-direction: column;
-  gap: 11px;
-  margin-top: 25px;
+  gap: 12px;
+  margin-top: 22px;
 }
 
 .suggestion-form label {
-  color: #e9e1f5;
+  color: #d9c9ef;
   font-size: 12px;
   font-weight: 700;
-  margin-top: 5px;
 }
 
 .suggestion-input-wrap {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 0 14px;
-  min-height: 47px;
-  border: 1px solid rgba(255,255,255,.12);
-  border-radius: 11px;
+  padding: 0 13px;
+  border: 1px solid rgba(177,117,255,.22);
+  border-radius: 10px;
   background: rgba(255,255,255,.045);
-  color: #a98bcf;
+  color: #bd91ff;
 }
 
 .suggestion-input-wrap input {
   width: 100%;
+  min-width: 0;
+  padding: 13px 0;
   border: 0;
-  outline: 0;
+  outline: none;
   background: transparent;
   color: white;
   font: inherit;
-  font-size: 13px;
 }
 
 .suggestion-form textarea {
   width: 100%;
+  min-height: 130px;
+  padding: 13px;
   resize: vertical;
-  min-height: 120px;
-  padding: 14px;
-  border: 1px solid rgba(255,255,255,.12);
-  border-radius: 11px;
+  border: 1px solid rgba(177,117,255,.22);
+  border-radius: 10px;
   outline: none;
   background: rgba(255,255,255,.045);
   color: white;
   font: inherit;
-  font-size: 13px;
 }
 
 .suggestion-form input::placeholder,
 .suggestion-form textarea::placeholder {
-  color: #777184;
+  color: #81758f;
 }
 
-.suggestion-input-wrap:focus-within,
-.suggestion-form textarea:focus {
-  border-color: #b77cff;
-}
-
-.panel-submit {
-  min-height: 48px;
+.suggestion-form .panel-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 45px;
   margin-top: 8px;
   border: 0;
-  border-radius: 11px;
+  border-radius: 10px;
   background: linear-gradient(100deg, #a65cff, #7445db);
   color: white;
   font-weight: 800;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
 }
 
-.panel-submit:disabled {
+.suggestion-form .panel-submit:disabled {
   opacity: .6;
-  cursor: not-allowed;
+  cursor: wait;
 }
 
 .suggestion-status {
-  color: #c8a6ff;
+  color: #cbb4ed;
   font-size: 12px;
-  line-height: 1.5;
-}
-
-.fullstack-panel {
-  width: min(850px, 100%);
-}
-
-.fullstack-hero {
-  padding: 12px 0 25px;
-}
-
-.fullstack-hero h2 {
-  max-width: 600px;
-}
-
-.fullstack-hero > p {
-  max-width: 620px;
-}
-
-.fullstack-tagline {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 12px;
-  color: #d1b0ff;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.learning-section-title {
-  margin: 8px 0 16px;
-  font-size: 17px;
-}
-
-.learning-path-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 13px;
-}
-
-.learning-path-card {
-  padding: 19px;
-  border: 1px solid;
-  border-radius: 15px;
-  background: rgba(255,255,255,.025);
-}
-
-.learning-path-card.orange {
-  border-color: rgba(255, 128, 88, .3);
-  background: linear-gradient(145deg, rgba(255,128,88,.09), rgba(255,255,255,.015));
-  --path-color: #ff956e;
-}
-
-.learning-path-card.blue {
-  border-color: rgba(54, 186, 255, .3);
-  background: linear-gradient(145deg, rgba(54,186,255,.09), rgba(255,255,255,.015));
-  --path-color: #55c5ff;
-}
-
-.learning-path-card.yellow {
-  border-color: rgba(243, 195, 78, .3);
-  background: linear-gradient(145deg, rgba(243,195,78,.09), rgba(255,255,255,.015));
-  --path-color: #f3c34e;
-}
-
-.learning-path-card.purple {
-  border-color: rgba(194, 107, 255, .3);
-  background: linear-gradient(145deg, rgba(194,107,255,.09), rgba(255,255,255,.015));
-  --path-color: #c26bff;
-}
-
-.learning-path-icon {
-  color: var(--path-color);
-  margin-bottom: 12px;
-}
-
-.learning-path-card h3 {
-  margin: 0 0 7px;
-  font-size: 15px;
-}
-
-.learning-path-card p {
-  min-height: 38px;
-  margin: 0 0 13px;
-  color: #a9a2b7;
-  font-size: 11px;
-  line-height: 1.6;
-}
-
-.learning-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.learning-tags span {
-  padding: 5px 8px;
-  border-radius: 6px;
-  background: rgba(255,255,255,.07);
-  color: #e4d9f5;
-  font-size: 10px;
-}
-
-.youtube-learning-card {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  margin-top: 20px;
-  padding: 18px;
-  border: 1px solid rgba(255, 75, 75, .25);
-  border-radius: 15px;
-  background: linear-gradient(100deg, rgba(255, 65, 65, .1), rgba(255,255,255,.025));
-}
-
-.youtube-icon {
-  color: #ff5555;
-}
-
-.youtube-content {
-  flex: 1;
-}
-
-.youtube-content h3 {
-  margin: 5px 0;
-  font-size: 14px;
-}
-
-.youtube-content p {
-  margin: 0;
-  color: #aaa3bd;
-  font-size: 11px;
-  line-height: 1.5;
-}
-
-.youtube-learning-card a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 10px 12px;
-  border-radius: 9px;
-  background: rgba(255, 75, 75, .14);
-  color: #ff8888;
-  text-decoration: none;
-  white-space: nowrap;
-  font-size: 11px;
-  font-weight: 800;
-}
-
-.youtube-learning-card a:hover {
-  background: rgba(255, 75, 75, .24);
+  text-align: center;
 }
 
 @media (max-width: 600px) {
   .learning-overlay {
-    padding: 10px;
-    align-items: flex-start;
+    padding: 10px !important;
   }
 
   .learning-panel {
-    max-height: 95vh;
-    padding: 25px 18px;
-    margin: auto 0;
-  }
-
-  .learning-path-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .learning-path-card p {
-    min-height: auto;
-  }
-
-  .youtube-learning-card {
-    align-items: flex-start;
-    flex-wrap: wrap;
-  }
-
-  .youtube-content {
-    min-width: calc(100% - 55px);
-  }
-
-  .youtube-learning-card a {
-    margin-left: 43px;
+    padding: 22px 16px !important;
+    max-height: 94vh !important;
   }
 }
